@@ -1,0 +1,63 @@
+# If you prefer the allow list template instead of the deny list, see community template:
+# https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
+#
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Code coverage profiles and other test artifacts
+*.out
+coverage.html
+coverage.txt
+coverage.xml
+*.coverprofile
+profile.cov
+
+# Dependency directories (remove the comment below to include it)
+# vendor/
+
+# Go workspace file
+go.work
+go.work.sum
+
+# env file
+.env
+
+# Editor/IDE
+# .idea/
+# .vscode/
+
+# Compiled binaries
+bin/
+
+# env files (a filled-in secret file must never be committed)
+*.env
+
+# macOS
+.DS_Store
+
+# Claude Code: the shared settings.json is committed (agent tool permissions,
+# ADR-0012); personal overrides and local state are not.
+.claude/*
+!.claude/settings.json
+
+# Claude (Cowork) session outputs: scratch files, never committed
+Claude outputs/
+
+# Release archives (make dist)
+dist/
+
+# Release audit report (release-audit skill): scratch, not a record; its
+# findings are settled in the specs, ADRs or code (design, "Verification records")
+RELEASE-AUDIT.md
+
+# A person's own extension variants and their icons (ADR-0030): kept in the
+# clone, never committed
+/local.mk
+/local/
