@@ -100,16 +100,16 @@ push to a branch. The maintainer releases:
    `## [X.Y.Z] - YYYY-MM-DD`, open a new empty `## [Unreleased]` above it
    (move the HTML maintenance comment up with it), and update the link
    references (ADR-0007, ADR-0008).
-2. Optionally, `make dist VERSION=X.Y.Z` builds the same archives and SBOMs
-   locally. It needs the Go module proxy (the SBOM tool and the module
-   sources for license detection) and `jq`; before the tag, the SBOMs carry a
+2. Optionally, `make dist VERSION=X.Y.Z` builds the same archives, SBOMs and
+   extension locally. It needs the Go module proxy (the SBOM tool and the
+   module sources for license detection), `jq` and Node.js (the MCPB CLI); before the tag, the SBOMs carry a
    pseudo-version and the script says so.
 3. Tag the commit `vX.Y.Z` (`git tag -a vX.Y.Z -m "memctl X.Y.Z"`) and push
    `main` and the tag. Pushing the tag is the release.
 4. The workflow starts on the tag push. It runs the macOS tests on
    the tag (ADR-0022), then `make verify` and
    `govulncheck` (ADR-0020) on the tag, builds the archives, one CycloneDX
-   SBOM per archive (ADR-0027) and `SHA256SUMS`,
+   SBOM per archive (ADR-0027), the extension (ADR-0030) and `SHA256SUMS`,
    and creates the release with the CHANGELOG section as notes. It fails without that section, and never
    replaces an existing release. To retry a run that failed before the
    release was created: Actions → release → Run workflow, or
