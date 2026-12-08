@@ -18,6 +18,8 @@ At a release, rename this section to `## [X.Y.Z] - YYYY-MM-DD`, open a fresh
 docs/agents/changelog.md.
 -->
 
+## [0.1.0] - 2026-12-08
+
 The first public release. Development versions before it were not published;
 the specs, plans and ADRs that name them describe that history.
 
@@ -78,4 +80,5 @@ the specs, plans and ADRs that name them describe that history.
   `MCPB_NAME` and `MCPB_ICON` build a variant under another name for a
   second notes folder (ADR-0024, ADR-0030).
 
-[Unreleased]: https://github.com/agonzaNET/memctl/commits/main
+[Unreleased]: https://github.com/agonzaNET/memctl/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/agonzaNET/memctl/releases/tag/v0.1.0
