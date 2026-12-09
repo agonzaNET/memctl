@@ -12,7 +12,7 @@ a network you trust, behind a firewall rule or a VPN, or add authentication
 in agentgateway (its `mcpAuthentication` policy) before you expose it any
 further.
 
-Checked with memctl 0.1.0 and agentgateway 1.7.0 on Ubuntu (amd64), behind
+Checked with memctl 0.1.0 and agentgateway 1.8.1 on Ubuntu (amd64), behind
 a Traefik reverse proxy, with `curl` and with Claude Desktop through
 mcp-remote as clients.
 
@@ -76,7 +76,7 @@ agentgateway, from its
 `.sha256` file names the file with a path prefix, so compare the hash only:
 
 ```sh
-AG=v1.7.0
+AG=v1.8.1
 curl -LO https://github.com/agentgateway/agentgateway/releases/download/$AG/agentgateway-linux-${ARCH}
 curl -LO https://github.com/agentgateway/agentgateway/releases/download/$AG/agentgateway-linux-${ARCH}.sha256
 echo "$(cut -d' ' -f1 agentgateway-linux-${ARCH}.sha256)  agentgateway-linux-${ARCH}" | sha256sum -c
@@ -115,6 +115,9 @@ gateways:
 routes:
 - matches:
   - path: {exact: /mcp}
+  policies:
+    timeout:
+      backendRequestTimeout: 30s
   backends:
   - mcp:
       statefulMode: stateless
@@ -129,6 +132,16 @@ Add memctl's other flags to `args` as needed, for example
 `--scope "Team runbooks. No personal notes."` or `--log-level debug` while
 you test. `session.key: disabled` turns off the session key, which stateless
 mode does not use.
+
+Since agentgateway 1.8, a request to a stdio target that has not answered
+after 10 seconds fails with `504`. Every request starts a new `memctl mcp`,
+which first builds its index from the notes folder, so `backendRequestTimeout`
+raises the limit to leave room for a large folder or a slow disk. Check that
+the gateway applied it:
+
+```sh
+curl -s http://127.0.0.1:15000/config_dump | grep backendRequestTimeout
+```
 
 The gateway listens on all interfaces. To listen on one address only, set
 `bindAddress` on the gateway, for example `bindAddress: 192.0.2.10`.
@@ -200,7 +213,30 @@ ss -ltnp | grep -E ':3000|:15000|:15020|:15021'
 Port 3000 serves MCP. agentgateway also opens its admin UI on
 `127.0.0.1:15000` (loopback only), and its stats (15020) and readiness
 (15021) endpoints on all interfaces; block those at the network if they
-should not be reachable.
+should not be reachable, or move them with `adminAddr`, `statsAddr` and
+`readinessAddr` in the config's `config` section, for example
+`statsAddr: 127.0.0.1:15020`.
+
+### Several notes folders on one server
+
+Each notes folder gets its own gateway: a user, a notes folder, a config
+directory, a systemd unit and a port of its own, set up as above with other
+names. The user keeps the folders apart at file-permission level, and one
+gateway restarts without the other. Only one process can hold each of the
+admin, stats and readiness ports, so every gateway after the first needs
+other addresses for them, or it does not start:
+
+```yaml
+config:
+  session:
+    key: disabled
+  adminAddr: 127.0.0.1:15100
+  statsAddr: 127.0.0.1:15120
+  readinessAddr: 127.0.0.1:15121
+gateways:
+  default:
+    port: 3001
+```
 
 ## 5. Check it
 
@@ -275,7 +311,10 @@ sudo -u memctl git -C /var/lib/memctl/notes log --stat -3
   runs the same `git push`), or the host's own backup.
 - **Upgrades.** Replace `/usr/local/bin/memctl`; the next request runs the
   new version. Pending commits of running processes are flushed when they
-  exit.
+  exit. To upgrade agentgateway, read its release notes for changed
+  defaults, keep the old binary, replace `/usr/local/bin/agentgateway` and
+  restart every unit that runs it: the `config` section is read only at
+  start.
 - **Editing on the server.** Edits made in the folder outside memctl are
   picked up by the next request and committed as `memory: external change`.
 - **Removing it.** `sudo systemctl disable --now agentgateway-memctl`; the
