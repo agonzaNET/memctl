@@ -1,0 +1,12 @@
+# Guides
+
+Setups beyond the basic one in the [README](../../README.md), where an MCP
+client on your machine starts `memctl mcp` itself. Each guide is a recipe:
+what to install, the configuration, and how to check that it works. The
+design ([`docs/design/solution-design.md`](../design/solution-design.md))
+stays the source of truth; when a guide and the design disagree, the design
+wins.
+
+| Guide | What it sets up |
+|---|---|
+| [Host memctl on a server](server.md) | One notes folder on a Linux server, reached over the network through agentgateway, for Claude Code and Claude Desktop |

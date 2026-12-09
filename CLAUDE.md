@@ -95,6 +95,7 @@ memctl/
 │   ├── adr/                    # architecture decision records; README.md is the index
 │   ├── specs/                  # capability specs and their plans
 │   ├── plans/                  # stage plans (ADR-0018)
+│   ├── guides/                 # user guides for setups beyond the README (index: guides/README.md)
 │   └── agents/                 # working guides (the how)
 ├── Makefile                    # build, test, verify (make help)
 ├── .mise.toml                  # Go pin (ADR-0012)

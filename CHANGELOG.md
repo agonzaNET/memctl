@@ -18,6 +18,12 @@ At a release, rename this section to `## [X.Y.Z] - YYYY-MM-DD`, open a fresh
 docs/agents/changelog.md.
 -->
 
+### Added
+
+- A guide to host a notes folder on a server behind agentgateway, reached
+  over the network by Claude Code and Claude Desktop, without
+  authentication: [`docs/guides/server.md`](docs/guides/server.md).
+
 ## [0.1.0] - 2026-12-08
 
 The first public release. Development versions before it were not published;

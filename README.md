@@ -183,6 +183,14 @@ one git history, and every commit carries the first process's
 - Each `tool call` log line names its session: `stdio` for the first
   process's own client, `forward-1`, `forward-2`, … for the others.
 
+### On a server
+
+To reach one notes folder from other machines, run it on a server behind
+[agentgateway](https://agentgateway.dev), which starts `memctl mcp` for each
+request and speaks MCP over HTTP to the clients. memctl itself stays a stdio
+program. See [Host memctl on a server](docs/guides/server.md); that guide
+sets up no authentication.
+
 ### Flags
 
 | Flag | Environment variable | Default | Meaning |
@@ -305,6 +313,7 @@ See [`docs/agents/environment.md`](docs/agents/environment.md).
 ## Design and decisions
 
 - [`docs/design/`](docs/design/) — the product design (the source of truth).
+- [`docs/guides/`](docs/guides/) — guides for setups beyond the basic one, such as a server.
 - [`docs/adr/`](docs/adr/) — architecture decision records (the why).
 - [`docs/specs/`](docs/specs/) — capability specs (the what).
 - [`CHANGELOG.md`](CHANGELOG.md) — notable changes per release.
