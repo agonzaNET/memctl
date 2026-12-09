@@ -9,5 +9,6 @@ wins.
 
 | Guide | What it sets up |
 |---|---|
+| [Use memctl in Claude Desktop](claude-desktop.md) | memctl as a Claude Desktop extension or from its configuration file: install, update, check, one extension per notes folder |
 | [Host memctl on a server](server.md) | One notes folder on a Linux server, reached over the network through agentgateway, for Claude Code and Claude Desktop |
 | [Back up a notes folder](backup.md) | A scheduled `git push` of the notes folder to a private remote, with a launchd agent on macOS |

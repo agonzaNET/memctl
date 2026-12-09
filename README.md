@@ -69,13 +69,9 @@ claude mcp add --scope user memory -- memctl mcp --root ~/notes
 ```
 
 Claude Desktop, as an extension: download
-`memctl_<version>_darwin_arm64.mcpb` from the release (or build it, see
-[Building from source](#building-from-source)) and open it. Claude Desktop asks
-for the notes folder and an optional scope (see
-[Several notes folders](#several-notes-folders)) and installs memctl with its
-own binary. The extension's name, `memctl`, is the server name Desktop shows
-and the prefix of its tools. It starts `memctl mcp` with the default log level
-and git author.
+`memctl_<version>_darwin_arm64.mcpb` from the release and open it. Claude
+Desktop asks for the notes folder and an optional scope and installs memctl
+with its own binary.
 
 Claude Desktop, by hand (`claude_desktop_config.json`; use absolute paths,
 `~` is not expanded there):
@@ -91,29 +87,28 @@ Claude Desktop, by hand (`claude_desktop_config.json`; use absolute paths,
 }
 ```
 
+[Use memctl in Claude Desktop](docs/guides/claude-desktop.md) has the
+details: where the file is, checking the connection, updates, and one
+extension per notes folder.
+
 ### Several notes folders
 
 Each notes folder is served by its own `memctl mcp`, under its own server
 name. To the agent, two instances look the same apart from that name. Give
 each one a scope, one line of up to 200 characters that says what the folder
-holds and what does not belong there:
+holds and what does not belong there. With Claude Code, memctl's flags go
+after `--`; the `--scope user` before it is Claude Code's own:
 
-```json
-{
-  "mcpServers": {
-    "work": {
-      "command": "/Users/you/.local/bin/memctl",
-      "args": ["mcp", "--root", "/Users/you/work-notes",
-               "--scope", "Work documents of my team. No personal notes."]
-    },
-    "personal": {
-      "command": "/Users/you/.local/bin/memctl",
-      "args": ["mcp", "--root", "/Users/you/personal-notes",
-               "--scope", "My personal notes: family, home lab, hobbies. No work documents."]
-    }
-  }
-}
+```sh
+claude mcp add --scope user work -- memctl mcp --root ~/work-notes \
+  --scope "Work documents of my team. No personal notes."
+claude mcp add --scope user personal -- memctl mcp --root ~/personal-notes \
+  --scope "My personal notes: family, home lab, hobbies. No work documents."
 ```
+
+In Claude Desktop, each notes folder is an extension or a configuration
+entry of its own; see
+[Use memctl in Claude Desktop](docs/guides/claude-desktop.md).
 
 memctl appends the scope as one line to its server instructions and to every
 tool description, so the agent reads it whichever of the two its client
@@ -124,12 +119,7 @@ Scope of this memory, set by the person who runs it: My personal notes: family, 
 ```
 
 The scope guides the agent; it does not stop a note from being written to
-the wrong folder. With Claude Code, memctl's flag goes after `--`; the
-`--scope user` before it is Claude Code's own:
-
-```sh
-claude mcp add --scope user notes -- memctl mcp --root ~/notes --scope "My personal notes."
-```
+the wrong folder.
 
 When a notes folder has its own conventions (folders, note types,
 categories, ID schemes), keep them in a note in that folder and name it in
@@ -138,23 +128,6 @@ it writes:
 
 ```text
 --scope "Work documents of my team. No personal notes. Read reference/conventions before writing."
-```
-
-Claude Desktop installs one copy of an extension per name, so a second notes
-folder needs a second extension with its own name, and an icon of its own
-helps to tell them apart. Build it from the source with `MCPB_NAME` and,
-optionally, `MCPB_ICON`:
-
-```sh
-make mcpb MCPB_NAME=work MCPB_ICON=$HOME/icons/work.png   # dist/work_<version>_darwin_arm64.mcpb
-```
-
-The name becomes the server name and the tool prefix (`work__search`). To
-keep such builds at hand, put them in a `local.mk` in the repository folder;
-the `Makefile` includes it, and git ignores it and a `local/` folder:
-
-```make
-work: ; $(MAKE) mcpb MCPB_NAME=work MCPB_ICON=local/icons/work.png
 ```
 
 ### Several clients on one notes folder
@@ -314,7 +287,7 @@ See [`docs/agents/environment.md`](docs/agents/environment.md).
 ## Design and decisions
 
 - [`docs/design/`](docs/design/) — the product design (the source of truth).
-- [`docs/guides/`](docs/guides/) — guides for setups beyond the basic one, such as a server or backups.
+- [`docs/guides/`](docs/guides/) — guides for setups beyond the basic one, such as Claude Desktop, a server or backups.
 - [`docs/adr/`](docs/adr/) — architecture decision records (the why).
 - [`docs/specs/`](docs/specs/) — capability specs (the what).
 - [`CHANGELOG.md`](CHANGELOG.md) — notable changes per release.

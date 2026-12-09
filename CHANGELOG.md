@@ -26,6 +26,11 @@ docs/agents/changelog.md.
 - A guide to back up a notes folder with a scheduled `git push` to a private
   remote, run by a launchd agent on macOS:
   [`docs/guides/backup.md`](docs/guides/backup.md).
+- A guide to use memctl in Claude Desktop, as an extension or from its
+  configuration file: where things are, updates, checking the connection and
+  one extension per notes folder:
+  [`docs/guides/claude-desktop.md`](docs/guides/claude-desktop.md). The
+  README keeps the short version.
 
 ## [0.1.0] - 2026-12-08
 
