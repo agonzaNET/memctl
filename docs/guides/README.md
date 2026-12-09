@@ -10,3 +10,4 @@ wins.
 | Guide | What it sets up |
 |---|---|
 | [Host memctl on a server](server.md) | One notes folder on a Linux server, reached over the network through agentgateway, for Claude Code and Claude Desktop |
+| [Back up a notes folder](backup.md) | A scheduled `git push` of the notes folder to a private remote, with a launchd agent on macOS |

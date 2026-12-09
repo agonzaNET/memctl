@@ -23,6 +23,9 @@ docs/agents/changelog.md.
 - A guide to host a notes folder on a server behind agentgateway, reached
   over the network by Claude Code and Claude Desktop, without
   authentication: [`docs/guides/server.md`](docs/guides/server.md).
+- A guide to back up a notes folder with a scheduled `git push` to a private
+  remote, run by a launchd agent on macOS:
+  [`docs/guides/backup.md`](docs/guides/backup.md).
 
 ## [0.1.0] - 2026-12-08
 

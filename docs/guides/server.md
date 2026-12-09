@@ -270,8 +270,9 @@ sudo -u memctl git -C /var/lib/memctl/notes log --stat -3
 ## Operating it
 
 - **Backups.** memctl commits but never pushes. Copy the notes folder off
-  the host: a scheduled `git push` to a private remote, or the host's own
-  backup.
+  the host: a scheduled `git push` to a private remote (see
+  [Back up a notes folder](backup.md); on Linux, a cron job or systemd timer
+  runs the same `git push`), or the host's own backup.
 - **Upgrades.** Replace `/usr/local/bin/memctl`; the next request runs the
   new version. Pending commits of running processes are flushed when they
   exit.

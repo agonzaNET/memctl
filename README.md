@@ -285,7 +285,8 @@ One exception: an edit you make to a note in the few seconds between a tool's
 write to it and that write's commit shares one commit with it. Pending
 changes are committed before `memctl mcp` exits.
 `memctl` never pushes, pulls or changes branches. A notes folder outside git
-works too, without commits.
+works too, without commits. To back the notes up, push them yourself on a
+schedule: see [Back up a notes folder](docs/guides/backup.md).
 
 ## Check a notes folder
 
@@ -313,7 +314,7 @@ See [`docs/agents/environment.md`](docs/agents/environment.md).
 ## Design and decisions
 
 - [`docs/design/`](docs/design/) — the product design (the source of truth).
-- [`docs/guides/`](docs/guides/) — guides for setups beyond the basic one, such as a server.
+- [`docs/guides/`](docs/guides/) — guides for setups beyond the basic one, such as a server or backups.
 - [`docs/adr/`](docs/adr/) — architecture decision records (the why).
 - [`docs/specs/`](docs/specs/) — capability specs (the what).
 - [`CHANGELOG.md`](CHANGELOG.md) — notable changes per release.
