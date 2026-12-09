@@ -40,6 +40,17 @@ or a key passphrase. Use an SSH key whose passphrase is in the macOS keychain
 (`ssh-add --apple-use-keychain ~/.ssh/id_ed25519`), or an HTTPS remote with
 git's `osxkeychain` credential helper.
 
+`ssh-add` loads the key into the agent only until you log out or restart.
+So that the job still finds the key after a restart, let `ssh` read the
+passphrase from the keychain itself, in `~/.ssh/config`:
+
+```text
+Host git.example.org
+  UseKeychain yes
+  AddKeysToAgent yes
+  IdentityFile ~/.ssh/id_ed25519
+```
+
 ## 2. The script
 
 `~/bin/memctl-push.sh`:

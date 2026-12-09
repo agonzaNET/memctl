@@ -6,7 +6,7 @@ extension (a `.mcpb` bundle) or from an entry in its configuration file. The
 this guide adds where things are, how to check the connection, updates, and
 one extension per notes folder.
 
-memctl runs on macOS with Apple silicon here; Windows is not supported.
+The extension and this guide are for macOS on Apple silicon; Windows is not supported.
 
 ## Extension or configuration file
 
@@ -126,7 +126,7 @@ Desktop the same way.
 A write from a chat is committed in the notes folder a few seconds later:
 
 ```sh
-git -C ~/notes log --stat -3
+git -C /Users/you/work-notes log --stat -3
 ```
 
 Claude Desktop's chats and its Cowork and Code sessions all use the same

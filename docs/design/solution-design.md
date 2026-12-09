@@ -152,7 +152,7 @@ The index is built from the files on every start and lives only in process memor
 | Inverted index, term → postings | per field: title, aliases, tags, observations, body | `search` |
 | Field lengths | per note and field, plus averages | BM25F scoring |
 
-Startup parses all files in parallel (one goroutine per CPU). Search ranks with BM25F, field weights title 3, aliases 2, tags 2, observations 1.5, body 1, a note matching any query term, tuned later against real queries. The tokenizer lower-cases and splits on Unicode letters and digits, with no stemming, since notes mix English and German. Runs joined by `-`, `.`, `_`, `/` or `:` (identifiers such as `TK-104`, `192.0.2.15`, `4.2.1-h3`) are indexed whole as well as in parts; a query term written as such an identifier matches only the whole identifier, so a lookup by ticket, address or version is not flooded by notes that share one fragment. Only for the suggestions of a `not_found` error, a query word of letters also matches the same word followed by digits (`cisco` → `cisco1`, `dc` → `dc1`), so a near name is still offered; `search` ranking keeps whole-word matching, and a `search` without hits names such near names as words to search for. A snippet of a line longer than 200 characters is cut around the first matched term at word boundaries, with `…` on each cut side.
+Startup parses all files in parallel (one goroutine per CPU). Search ranks with BM25F, field weights title 3, aliases 2, tags 2, observations 1.5, body 1, a note matching any query term, tuned later against real queries. The tokenizer lower-cases and splits on Unicode letters and digits, with no stemming, since notes may mix languages. Runs joined by `-`, `.`, `_`, `/` or `:` (identifiers such as `TK-104`, `192.0.2.15`, `4.2.1-h3`) are indexed whole as well as in parts; a query term written as such an identifier matches only the whole identifier, so a lookup by ticket, address or version is not flooded by notes that share one fragment. Only for the suggestions of a `not_found` error, a query word of letters also matches the same word followed by digits (`cisco` → `cisco1`, `dc` → `dc1`), so a near name is still offered; `search` ranking keeps whole-word matching, and a `search` without hits names such near names as words to search for. A snippet of a line longer than 200 characters is cut around the first matched term at word boundaries, with `…` on each cut side.
 
 Links are resolved at query time (D23): path, then title, then alias, then file stem. At the first step that finds any note, one match resolves the link and several make it ambiguous; later steps are not tried. Creating a missing target or moving a note therefore needs no link rewrite. Unresolved targets are reported as dangling and ambiguous ones as ambiguous, never as errors of the tool call that reads them.
 
@@ -225,7 +225,7 @@ Three milestones, about 1.5–2 weeks in total with Claude Code, each ending in 
 Small changes to v1 behaviour. Each needs a spec amendment before code.
 
 None open. The three findings of the repeated live check of 2026-11-20
-(`2026-11-20-live-check-repeat.md`) listed
+(record not published; see [Verification records](#verification-records)) listed
 here, N2 to N4, moved to SPEC-0002 and SPEC-0004 for v0.2.0 (see Amendments).
 
 ## Backlog after v2
@@ -234,7 +234,7 @@ None of these change v1 code; each is a later, independent addition.
 
 - **HTTP mode:** proposed as `memctl serve` (ADR-0023, SPEC-0010): stateless streamable HTTP, loopback only, no auth of its own, a `Host` allow-list. Deferred until further notice, because agentgateway can run `memctl mcp` over stdio. The generated key, `memctl token` and the per-key git author of the earlier backlog item are dropped: authentication belongs to the proxy in front.
 - **Git author per remote client:** take the author from an identity the proxy passes on (D13), for several users of one root.
-- **Per-type validation:** required frontmatter fields per `type` (e.g. `runbook`, `odr`), reported by `memctl check`.
+- **Per-type validation:** required frontmatter fields per `type` (e.g. `runbook`, `decision`), reported by `memctl check`.
 - **MCP resources and prompts:** a session-start brief of recently changed notes.
 - **Claude Code skill or hooks:** capture decisions into notes at session end.
 - **Attachments:** index non-Markdown files (images, PDFs) by name and link; ignored in v1.

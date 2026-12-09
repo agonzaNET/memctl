@@ -148,9 +148,9 @@ in the commit.
   *SPEC-0001 R1, R2, R22, R24; SPEC-0002 R2, R22; SPEC-0003 R8, R12, R13, R16.*
 - [x] **T18 — Live check and close.** *(Done on 2026-11-19 except the Claude
   Code live check on real notes, which the maintainer ran on 2026-11-20 with
-  Claude Desktop on a copy of 58 notes: `docs/design/verification/2026-11-20-live-check.md`.
-  VM check: `docs/design/2026-11-19-m1-vm-check.md`, removed on 2026-12-07,
-  in git history at `8457260`.)* Build with `make build`; run against a
+  Claude Desktop on a copy of 58 notes: `docs/design/verification/2026-11-20-live-check.md`,
+  not published. VM check: `docs/design/2026-11-19-m1-vm-check.md`, removed on
+  2026-12-07, before the published history.)* Build with `make build`; run against a
   copy of an existing notes root of a few hundred notes from Claude Code: all
   four tools, an editor edit seen on the next call, `memctl check` on the same
   copy. Write the verification record under `docs/design/`. Tick every

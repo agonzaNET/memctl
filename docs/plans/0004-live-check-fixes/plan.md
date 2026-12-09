@@ -163,7 +163,7 @@ implement, `make verify`, commit (`feat(<pkg>): …` or `fix(<pkg>): …
 
 ### Slice H — Release audit
 
-Added on 2026-11-20 from the release audit of commit `2ce451e`, before T16, so
+Added on 2026-11-20 from the release audit of commit `2ce451e` (before the published history), before T16, so
 the repeated live check covers the code that is released.
 
 - [x] **T17 — Literal paths.** `GIT_LITERAL_PATHSPECS=1` in the environment of
